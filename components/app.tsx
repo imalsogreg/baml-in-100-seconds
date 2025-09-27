@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
 import { useState, type FormEvent } from "react";
-import { usePlanCitySprint } from "@/baml_client/react/hooks" ;
+import { usePlanCitySprint } from "@/baml_client/react/hooks";
 import { CityGuide, Highlight } from "@/baml_client/types";
 
 const defaultCity = "Lisbon";
@@ -11,14 +11,17 @@ export default function App() {
   const [city, setCity] = useState(defaultCity);
   const [vibe, setVibe] = useState(defaultVibe);
 
-  const { isLoading, error, streamData, mutate } = usePlanCitySprint({ stream: true });
+  const { isLoading, error, data, mutate } = usePlanCitySprint({
+    stream: true,
+  });
 
   const errorMessage = error?.message ?? "Unknown error";
+  const streamData = data;
   // const highlights = guide?.highlights ?? (guide?.highlight ? [guide.highlight] : []);
 
   return (
     <div>
-      <div >
+      <div>
         <label>
           City
           <input
@@ -38,32 +41,13 @@ export default function App() {
           />
         </label>
         <button
-         onClick={() => { mutate(city, vibe) }}
-         disabled={isLoading}
-         >
+          onClick={() => {
+            mutate(city, vibe);
+          }}
+          disabled={isLoading}
+        >
           {isLoading ? "Designing sprint..." : "Generate City Sprint"}
         </button>
-      </div>
-
-      <div className="status-grid">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9Z"
-            stroke="rgba(239,241,255,0.4)"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M9 12.2 11.2 14.4 15 9.8"
-            stroke="rgba(171,219,255,0.9)"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span>
-          Typed contracts from BAML make it effortless to reshape the UI — try
-          changing `highlight` to `highlights[]` in the schema.
-        </span>
       </div>
 
       {error && <p className="image-prompt">{errorMessage}</p>}
@@ -71,11 +55,13 @@ export default function App() {
       {streamData && (
         <section className="guide">
           <div className="hero">
-            <h1>{streamData.hero_title}</h1>
+            <h2>{streamData.hero_title}</h2>
             <p>{streamData.hero_subtitle}</p>
           </div>
 
-          <div className={`highlights-grid ${streamData.highlights.length > 1 ? "multi" : ""}`}>
+          <div
+            className={`highlights-grid ${streamData.highlights.length > 1 ? "multi" : ""}`}
+          >
             {streamData.highlights.map((item, index) => (
               <article className="highlight-card" key={item.name + index}>
                 <div>
