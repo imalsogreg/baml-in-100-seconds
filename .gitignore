@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+ui/.next/
+ui/out/
+
+# Env vars
+.env*
+
+# BAML generated client cache
+ui/lib/baml/**/*.generated.*
+
