@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type FormEvent } from "react";
 import { usePlanCitySprint } from "@/baml_client/react/hooks" ;
 import { CityGuide, Highlight } from "@/baml_client/types";
@@ -15,8 +17,8 @@ export default function App() {
   // const highlights = guide?.highlights ?? (guide?.highlight ? [guide.highlight] : []);
 
   return (
-    <main>
-      <form onSubmit={(event) => { event.preventDefault(); mutate(city, vibe) }}>
+    <div>
+      <div >
         <label>
           City
           <input
@@ -35,10 +37,13 @@ export default function App() {
             required
           />
         </label>
-        <button type="submit" disabled={isLoading}>
+        <button
+         onClick={() => { mutate(city, vibe) }}
+         disabled={isLoading}
+         >
           {isLoading ? "Designing sprint..." : "Generate City Sprint"}
         </button>
-      </form>
+      </div>
 
       <div className="status-grid">
         <svg viewBox="0 0 24 24" fill="none">
@@ -82,6 +87,6 @@ export default function App() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }
